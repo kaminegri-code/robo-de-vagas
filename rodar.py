@@ -1,12 +1,18 @@
-"""Ponto de partida do robô.
+"""Ponto de partida do robô (Gupy + fontes extras).
 
-Se existir a chave do Google Safe Browsing (SAFE_BROWSING_KEY), a checagem do Google
-é usada. Sem a chave, o robô continua protegido pela lista de sites permitidos
-(somente https de gupy.io e adzuna) e a mensagem não afirma que o Google verificou.
+Sem a chave do Google Safe Browsing, o robô se protege com a lista de sites
+permitidos (somente https) e a mensagem não afirma que o Google verificou.
 """
 import os
 
+import requests
+
+import fontes_extra
 import vagas
+
+for dominio in ("jooble.org", "remotive.com", "remotive.io", "gupy.io"):
+    if dominio not in vagas.CFG["dominios_permitidos"]:
+        vagas.CFG["dominios_permitidos"].append(dominio)
 
 if not os.environ.get("SAFE_BROWSING_KEY"):
     os.environ["SAFE_BROWSING_KEY"] = "nao-usado"
@@ -20,4 +26,18 @@ if not os.environ.get("SAFE_BROWSING_KEY"):
 
     vagas.montar_mensagem = _mensagem
 
+_gupy = vagas.buscar_gupy
+vagas.buscar_gupy = lambda: fontes_extra.todas(_gupy)
+
 vagas.main()
+
+if os.getenv("EXECUCAO_MANUAL"):
+    linhas = "\n".join(f"• {k}: {v}" for k, v in fontes_extra.DIAG.items())
+    try:
+        requests.post(
+            f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/sendMessage",
+            data={"chat_id": os.environ["TELEGRAM_CHAT_ID"],
+                  "text": "🔎 Diagnóstico das fontes\n" + linhas},
+            timeout=20)
+    except Exception as e:
+        print("Diagnóstico não enviado:", type(e).__name__)

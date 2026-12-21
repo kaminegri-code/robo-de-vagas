@@ -1,0 +1,44 @@
+name: Robo de vagas
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vagas
+  cancel-in-progress: false
+
+jobs:
+  buscar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Buscar vagas
+        run: python vagas.py
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SAFE_BROWSING_KEY: ${{ secrets.SAFE_BROWSING_KEY }}
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+          EXECUCAO_MANUAL: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+
+      - name: Salvar historico de vagas ja avisadas
+        run: |
+          git config user.name "robo-de-vagas"
+          git config user.email "robo-de-vagas@users.noreply.github.com"
+          git add state.json
+          git diff --cached --quiet || (git commit -m "atualiza historico" && git push)

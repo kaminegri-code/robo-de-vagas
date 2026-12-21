@@ -32,10 +32,20 @@ def gupy_alternativa():
     """Endereço novo da Gupy (portal.gupy.io/api/job-search/jobs); aceita variações de campos."""
     vagas_, lidas, amostra = [], 0, None
     limite = datetime.now(timezone.utc) - timedelta(days=vagas.CFG["max_dias_vaga"])
+    vistos = set()
+    consultas = []
     for termo in vagas.CFG["buscas_gupy"]:
-        dados = _get("Gupy novo", "https://portal.gupy.io/api/job-search/jobs",
-                     params={"jobName": termo, "limit": 50, "offset": 0})
+        consultas.append({"jobName": termo})
+        consultas.append({"jobName": termo, "workplaceType": "remote"})
+        consultas.append({"jobName": termo, "state": "Rio Grande do Sul"})
+    for extra in consultas:
+        nome = "Gupy novo" if len(extra) == 1 else "Gupy " + ("remoto" if "workplaceType" in extra else "RS")
+        dados = _get(nome, "https://portal.gupy.io/api/job-search/jobs",
+                     params={**extra, "limit": 50, "offset": 0})
         for j in (dados or {}).get("data", []):
+            if j.get("id") in vistos:
+                continue
+            vistos.add(j.get("id"))
             lidas += 1
             amostra = amostra or j
             pub = _pega(j, "publishedDate", "publishedAt", "published_at")

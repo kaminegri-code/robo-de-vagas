@@ -29,9 +29,34 @@ if not os.environ.get("SAFE_BROWSING_KEY"):
 _gupy = vagas.buscar_gupy
 vagas.buscar_gupy = lambda: fontes_extra.todas(_gupy)
 
+
+# --- diagnóstico dos descartes (só aparece em execução manual) ---
+_titulo_ok, _local_ok = vagas.titulo_ok, vagas.local_ok
+_cargo_nao, _regiao_nao = [], []
+
+
+def _t(v):
+    ok = _titulo_ok(v)
+    if not ok:
+        _cargo_nao.append(v["titulo"])
+    return ok
+
+
+def _l(v):
+    res = _local_ok(v)
+    if not res[0]:
+        _regiao_nao.append(f'{v["titulo"]} ({v["local"] or "sem local"})')
+    return res
+
+
+vagas.titulo_ok, vagas.local_ok = _t, _l
+
 vagas.main()
 
 if os.getenv("EXECUCAO_MANUAL"):
+    fontes_extra.DIAG["Fora do cargo"] = len(_cargo_nao)
+    fontes_extra.DIAG["Cargo ok, fora da região"] = "; ".join(_regiao_nao[:8]) or "nenhuma"
+    fontes_extra.DIAG["Exemplos fora do cargo"] = "; ".join(_cargo_nao[:6]) or "nenhuma"
     linhas = "\n".join(f"• {k}: {v}" for k, v in fontes_extra.DIAG.items())
     try:
         requests.post(

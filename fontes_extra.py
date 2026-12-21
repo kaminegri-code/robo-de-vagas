@@ -1,5 +1,6 @@
-"""Fontes extras do robô: Gupy (endereço alternativo) Remotive e Jooble (opcional)."""
+"""Fontes extras do robô: Gupy (endereço novo) Remotive e Jooble (opcional)."""
 import os
+from datetime import datetime, timedelta, timezone
 
 import requests
 
@@ -20,24 +21,45 @@ def _get(nome, url, **kw):
         return None
 
 
+def _pega(j, *nomes):
+    for n in nomes:
+        if j.get(n):
+            return j[n]
+    return ""
+
+
 def gupy_alternativa():
-    """Endereço antigo da Gupy (/api/job com 'name'), usado se o novo vier vazio."""
-    vagas_, lidas = [], 0
+    """Endereço novo da Gupy (portal.gupy.io/api/job-search/jobs); aceita variações de campos."""
+    vagas_, lidas, amostra = [], 0, None
+    limite = datetime.now(timezone.utc) - timedelta(days=vagas.CFG["max_dias_vaga"])
     for termo in vagas.CFG["buscas_gupy"]:
-        dados = _get("Gupy alt", "https://portal.api.gupy.io/api/job",
-                     params={"name": termo, "limit": 50, "offset": 0})
+        dados = _get("Gupy novo", "https://portal.gupy.io/api/job-search/jobs",
+                     params={"jobName": termo, "limit": 50, "offset": 0})
         for j in (dados or {}).get("data", []):
             lidas += 1
+            amostra = amostra or j
+            pub = _pega(j, "publishedDate", "publishedAt", "published_at")
+            try:
+                dt = datetime.fromisoformat(str(pub).replace("Z", "+00:00"))
+                if dt.tzinfo is None:
+                    dt = dt.replace(tzinfo=timezone.utc)
+                if dt < limite:
+                    continue
+            except ValueError:
+                pass
+            wt = str(_pega(j, "workplaceType")).lower()
             vagas_.append({
-                "id": "gupy:" + str(j.get("id")),
-                "titulo": vagas.limpar(j.get("name")),
-                "empresa": vagas.limpar(j.get("careerPageName")),
-                "local": ", ".join(x for x in [j.get("city"), j.get("state")] if x),
-                "texto": vagas.limpar(j.get("description")),
-                "url": j.get("jobUrl") or "",
-                "remoto": bool(j.get("isRemoteWork")),
+                "id": "gupy:" + str(_pega(j, "id", "jobId")),
+                "titulo": vagas.limpar(_pega(j, "name", "title")),
+                "empresa": vagas.limpar(_pega(j, "careerPageName", "companyName", "company")),
+                "local": ", ".join(str(x) for x in [j.get("city"), j.get("state")] if x),
+                "texto": vagas.limpar(_pega(j, "description")),
+                "url": _pega(j, "jobUrl", "url"),
+                "remoto": bool(j.get("isRemoteWork")) or wt == "remote",
             })
-    DIAG["Gupy alt lidas"] = lidas
+    DIAG["Gupy novo lidas"] = lidas
+    if amostra:
+        DIAG["Gupy campos"] = ", ".join(sorted(amostra.keys()))[:300]
     return vagas_, lidas
 
 

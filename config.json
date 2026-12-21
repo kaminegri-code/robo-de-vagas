@@ -1,0 +1,23 @@
+{
+  "max_dias_vaga": 3,
+  "nota_minima": 3,
+  "peso_para_nota_10": 18,
+  "max_envios_por_execucao": 15,
+  "max_envios_primeira_execucao": 10,
+  "paginas_gupy": 2,
+
+  "titulos": [
+    "gerente de projetos", "gerente de projeto", "gestor de projetos", "gestora de projetos",
+    "gestor de projeto", "gestora de projeto",
+    "lider de projetos", "lider de projeto",
+    "coordenador de projetos", "coordenadora de projetos", "coordenacao de projetos",
+    "analista de projetos", "analista de pmo", "analista de projetos de ti",
+    "especialista em projetos", "especialista de projetos", "especialista em pmo",
+    "especialista em gestao de projetos",
+    "project manager", "program manager", "delivery manager", "agile delivery",
+    "pmo", "gerente de pmo", "coordenador de pmo", "coordenadora de pmo",
+    "scrum master", "agile coach",
+    "gerente de inovacao", "analista de inovacao", "especialista em inovacao",
+    "gerente de transformacao digital", "analista de transformacao digital",
+    "especialista em transformacao digital",
+    "gerente de e-comm

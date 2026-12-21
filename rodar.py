@@ -10,6 +10,8 @@ import requests
 import fontes_extra
 import vagas
 
+vagas.CFG["max_dias_vaga"] = 7
+
 for dominio in ("jooble.org", "remotive.com", "remotive.io", "gupy.io"):
     if dominio not in vagas.CFG["dominios_permitidos"]:
         vagas.CFG["dominios_permitidos"].append(dominio)
@@ -55,8 +57,8 @@ vagas.main()
 
 if os.getenv("EXECUCAO_MANUAL"):
     fontes_extra.DIAG["Fora do cargo"] = len(_cargo_nao)
-    fontes_extra.DIAG["Cargo ok, fora da região"] = "; ".join(_regiao_nao[:8]) or "nenhuma"
-    fontes_extra.DIAG["Exemplos fora do cargo"] = "; ".join(_cargo_nao[:6]) or "nenhuma"
+    fontes_extra.DIAG["Cargo ok, fora da região"] = "; ".join(_regiao_nao[:5])[:500] or "nenhuma"
+    fontes_extra.DIAG["Exemplos fora do cargo"] = "; ".join(_cargo_nao[:5])[:300] or "nenhuma"
     linhas = "\n".join(f"• {k}: {v}" for k, v in fontes_extra.DIAG.items())
     try:
         requests.post(

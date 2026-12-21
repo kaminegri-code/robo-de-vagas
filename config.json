@@ -20,4 +20,75 @@
     "gerente de inovacao", "analista de inovacao", "especialista em inovacao",
     "gerente de transformacao digital", "analista de transformacao digital",
     "especialista em transformacao digital",
-    "gerente de e-comm
+    "gerente de e-commerce", "gerente de ecommerce", "coordenador de e-commerce",
+    "coordenador de ecommerce", "gerente de projetos de e-commerce",
+    "gerente de tecnologia", "coordenador de tecnologia"
+  ],
+  "excluir_no_titulo": [
+    "estagio", "estagiario", "estagiaria", "jovem aprendiz", "aprendiz", "trainee",
+    "junior", "jr", "assistente", "auxiliar", "obras", "obra", "construcao civil",
+    "engenharia civil", "engenheiro civil", "manutencao", "eletrica", "mecanica",
+    "vendedor", "vendas externas"
+  ],
+  "bonus_nivel": [
+    "senior", "sr", "especialista", "coordenador", "coordenadora", "gerente",
+    "gestor", "gestora", "lider"
+  ],
+
+  "cidades_ok": [
+    "Caxias do Sul", "Farroupilha", "Flores da Cunha", "Bento Goncalves",
+    "Garibaldi", "Carlos Barbosa", "Nova Petropolis", "Gramado", "Canela",
+    "Sao Marcos", "Antonio Prado", "Nova Roma do Sul", "Monte Belo do Sul",
+    "Nova Padua", "Vacaria", "Veranopolis", "Feliz", "Sao Francisco de Paula",
+    "Ipe", "Vila Flores", "Pinto Bandeira", "Cotipora", "Fagundes Varela"
+  ],
+  "marcas_remoto": [
+    "remoto", "home office", "trabalho remoto", "100% remoto", "anywhere",
+    "trabalho a distancia", "teletrabalho"
+  ],
+
+  "buscas_gupy": [
+    "gerente de projetos", "gestora de projetos", "lider de projetos",
+    "coordenador de projetos", "analista de projetos", "especialista em projetos",
+    "PMO", "project manager", "scrum master", "transformacao digital",
+    "gerente de e-commerce", "inovacao"
+  ],
+  "buscas_adzuna": [
+    {"what": "gerente de projetos", "where": "Caxias do Sul", "distance": 60},
+    {"what": "coordenador de projetos", "where": "Caxias do Sul", "distance": 60},
+    {"what": "analista de projetos senior", "where": "Caxias do Sul", "distance": 60},
+    {"what": "PMO", "where": "Caxias do Sul", "distance": 60},
+    {"what": "gerente de projetos remoto"},
+    {"what": "analista de projetos senior remoto"},
+    {"what": "coordenador de projetos home office"},
+    {"what": "PMO remoto"}
+  ],
+
+  "meu_perfil": {
+    "gestao de projetos": 3, "pmo": 3, "governanca": 2, "portfolio": 2,
+    "ciclo de vida": 2, "lean inception": 3, "discovery": 2, "kickoff": 2,
+    "status report": 2, "licoes aprendidas": 2, "gestao de mudancas": 2,
+    "gestao de demandas": 2, "product owner": 2, "po": 1, "escopo": 1,
+    "metodologias ageis": 2, "agil": 1, "scrum": 2, "roadmap": 2, "backlog": 2,
+    "okr": 2, "stakeholders": 1, "fornecedores": 1, "orcamento": 1, "custos": 1,
+    "riscos": 1, "cronograma": 1, "indicadores": 1, "dashboards": 1, "kpi": 1,
+    "business case": 2, "roi": 1, "payback": 1, "priorizacao": 1,
+    "e-commerce": 2, "ecommerce": 2, "omnichannel": 2, "marketplace": 2,
+    "cro": 1, "nps": 1, "csat": 1, "transformacao digital": 2, "inovacao": 2,
+    "melhoria continua": 2, "processos": 1, "mapeamento de processos": 2,
+    "bizagi": 1, "jira": 1, "monday": 1, "miro": 1, "sharepoint": 1,
+    "excel": 1, "apps script": 2, "appsheet": 2, "automacao": 1,
+    "reforma tributaria": 2, "logistica": 1, "erp": 1, "tms": 1,
+    "marketing digital": 1, "tecnologia": 1
+  },
+  "radar": [
+    "pmp", "psm", "csm", "safe", "itil", "prince2", "pmbok", "kanban",
+    "power bi", "sql", "python", "tableau", "sap", "salesforce", "servicenow",
+    "azure devops", "confluence", "ms project", "six sigma", "lean six sigma",
+    "cobit"
+  ],
+
+  "dominios_permitidos": [
+    "gupy.io", "adzuna.com.br", "adzuna.com"
+  ]
+}
